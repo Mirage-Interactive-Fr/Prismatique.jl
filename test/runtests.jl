@@ -78,3 +78,35 @@ end
     @test_throws ArgumentError configuration_matrix(p, :run, [:threads => Int[]])
     @test_throws ArgumentError configuration_matrix(p, :run, [:renderer => ["x"]])
 end
+
+@testset "history is distinct from composition" begin
+    mktempdir() do store
+        graph = profiles(source)
+        @test ("desktop", "run") in composition_edges(graph)
+        a = record_revision!(store, graph)
+        @test record_revision!(store, graph).id == a.id
+        edited = profiles(replace(source,"threads = 4"=>"threads = 6"))
+        b = record_revision!(store, edited; parents=[a.id])
+        c = record_revision!(store, graph; parents=[a.id], message="another branch")
+        d = record_revision!(store, edited; parents=[b.id,c.id])
+        @test length(history(store,d.id)) == 4
+        @test read_revision(store,d.id).parents == (b.id,c.id)
+        @test resolve_profile(load_profiles(a), "run")[:threads] == 4
+        @test resolve_profile(load_profiles(d), "run")[:threads] == 6
+        @test only(differences(resolve_profile(graph,:run),resolve_profile(edited,:run))).key == "threads"
+        @test_throws ArgumentError read_revision(store,"../other")
+        @test_throws ArgumentError record_revision!(store, graph; parents=[a.id,a.id])
+        write(joinpath(store, a.id * ".toml"), "tampered")
+        @test_throws ArgumentError read_revision(store, a.id)
+    end
+end
+
+@testset "backend choices" begin
+    graph = profiles(source)
+    base = resolve_profile(graph,"base")
+    choices = Dict(:renderer=>["cpu","gpu"])
+    @test only(resolve_choices(base, choices; automatic=Dict(:renderer=>"cpu"))).effective == "cpu"
+    @test base[:renderer] == "auto"
+    @test_throws ArgumentError resolve_choices(base, choices)
+    @test_throws ArgumentError resolve_choices(resolve_profile(graph, :desktop), Dict(:renderer=>["cpu"]))
+end
