@@ -1,0 +1,37 @@
+name = "Prismatique"
+uuid = "5ec3e033-823c-493f-b501-4633ac7042f2"
+authors = ["Mirage Interactive contributors"]
+version = "0.1.0"
+license = "EUPL-1.2"
+
+[deps]
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[compat]
+SHA = "0.7, 1"
+TOML = "1"
+julia = "1.13"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
+
+[ramure]
+schema = 1
+
+[ramure.targets.test]
+script = "test/runtests.jl"
+
+[prism]
+schema = 1
+
+[prism.profiles.base]
+threads = 1
+renderer = "auto"
+
+[prism.profiles.ci]
+extends = "base"
+lock = ["threads"]
