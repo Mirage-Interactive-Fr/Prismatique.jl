@@ -90,3 +90,27 @@ macOS and Windows. Development goes through feature branches into `dev`.
 Qualified releases reach `main` before registration and tagging.
 
 Licensed under the [European Union Public Licence 1.2](LICENSE).
+
+## Development branch · independent history
+
+Profiles can be saved as immutable snapshots without altering any Git branch.
+The caller owns the location and the selected head. Store only public settings
+and references to secrets. The snapshot contains the entire profile graph.
+
+```julia
+using Prismatique
+graph = load_profiles()
+mktempdir() do store
+    initial = record_revision!(store, graph)
+    next = record_revision!(store, graph; parents=[initial.id], message="QA baseline")
+    @assert length(history(store, next.id)) == 2
+    @assert composition_edges(load_profiles(initial)) == composition_edges(graph)
+end
+```
+
+A revision digest covers the profile graph, ordered parent ids and message.
+`fingerprint` instead compares the effective settings of a single run.
+Use `differences(a, b)` to inspect value and origin changes. For an automatic
+backend, supply the host decision to `resolve_choices` together with the
+available options. This preserves the user's request alongside the selected
+implementation. It never silently substitutes a missing explicit backend.

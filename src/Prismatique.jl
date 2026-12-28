@@ -192,4 +192,7 @@ function configuration_matrix(profiles, name, axes; limit::Int=1024)
     return rows
 end
 
+export profile_table, composition_edges, record_revision!, read_revision, history, differences, resolve_choices
+include("history.jl")
+
 end
