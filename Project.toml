@@ -1,7 +1,7 @@
 name = "Prismatique"
 uuid = "5ec3e033-823c-493f-b501-4633ac7042f2"
 authors = ["Mirage Interactive contributors"]
-version = "0.1.0"
+version = "0.2.0"
 license = "EUPL-1.2"
 
 [deps]
@@ -24,6 +24,7 @@ schema = 1
 
 [ramure.targets.test]
 script = "test/runtests.jl"
+extras = ["Test"]
 
 [prism]
 schema = 1
