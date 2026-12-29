@@ -91,7 +91,7 @@ Qualified releases reach `main` before registration and tagging.
 
 Licensed under the [European Union Public Licence 1.2](LICENSE).
 
-## Development branch · independent history
+## Independent configuration history in version 0.2
 
 Profiles can be saved as immutable snapshots without altering any Git branch.
 The caller owns the location and the selected head. Store only public settings
