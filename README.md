@@ -6,6 +6,8 @@
 profiles in `Project.toml`, see where each value came from and compare
 experiments without editing the defaults.
 
+**Visual guides** · [Profiles and parameter grids](docs/profiles-and-grids.svg) · [Ramure × Prismatique](docs/code-and-configuration.svg)
+
 [Quick start](#quick-start) · [Parameter grids](#parameter-grids) ·
 [Tests with Ramure](#test-julia-packages-with-ramure) ·
 [Benchmarks with PerfChecker](#benchmark-with-perfchecker) ·
